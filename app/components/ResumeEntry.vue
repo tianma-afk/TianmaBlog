@@ -3,6 +3,7 @@ defineProps<{
   name: string
   description?: string
   role: string
+  period?: string
   techs?: readonly { name: string, icon: string, monochrome?: boolean }[]
 }>()
 </script>
@@ -13,6 +14,7 @@ defineProps<{
       <h3>{{ name }}</h3>
       <span v-if="description" class="resume-entry-description">{{ description }}</span>
       <span class="resume-entry-role">{{ role }}</span>
+      <span v-if="period" class="resume-entry-period">{{ period }}</span>
     </header>
     <ul v-if="techs?.length" class="resume-techs" aria-label="技术栈">
       <li v-for="tech in techs" :key="tech.name">

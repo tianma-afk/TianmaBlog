@@ -53,7 +53,7 @@ function printResume() {
       </ResumeSection>
 
       <ResumeSection title="项目经验">
-        <ResumeEntry v-for="project in resume.projects" :key="project.name" :name="project.name" :description="project.description" :role="project.role" :techs="project.techs">
+        <ResumeEntry v-for="project in resume.projects" :key="project.name" :name="project.name" :description="project.description" :role="project.role" :period="project.period" :techs="project.techs">
           <ul v-if="project.points.length" class="resume-points">
             <li v-for="point in project.points" :key="point">{{ point }}</li>
           </ul>

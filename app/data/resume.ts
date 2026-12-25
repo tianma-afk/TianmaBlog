@@ -22,6 +22,7 @@ export const resume = {
       name: 'TableRecognition',
       description: '基于多智能体的表格解析算法服务',
       role: '核心贡献者',
+      period: '2026.06 - 2026.10',
       techs: [
         { name: 'Ollama', icon: '/images/tech/ollama.svg', monochrome: true },
         { name: 'FastAPI', icon: '/images/tech/fastapi.svg' },
@@ -40,6 +41,7 @@ export const resume = {
       name: 'Carwin',
       description: '3D智慧教育平台',
       role: '核心贡献者',
+      period: '2026.09 - 2026.11',
       techs: [
         { name: 'Electron', icon: '/images/tech/electron.svg' },
         { name: 'Three.js', icon: '/images/tech/threejs.svg', monochrome: true },
@@ -58,6 +60,7 @@ export const resume = {
       name: 'DesignOfExpert',
       description: '实验设计智能助手',
       role: '项目开发者',
+      period: '2025.12 - 2026.05',
       techs: [
         { name: 'LangChain', icon: '/images/tech/langchain.svg', monochrome: true },
         { name: 'FastAPI', icon: '/images/tech/fastapi.svg' },

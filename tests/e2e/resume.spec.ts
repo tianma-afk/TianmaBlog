@@ -40,9 +40,14 @@ test('项目聚焦实际工作，移除条目小标题与已删除的经历', as
     await expect(paper).not.toContainText(removed)
   }
   await expect(paper.locator('.resume-entry')).toHaveCount(3)
-  for (const name of ['TableRecognition', 'Carwin']) {
+  for (const [name, role, period] of [
+    ['TableRecognition', '核心贡献者', '2026.06 - 2026.10'],
+    ['Carwin', '核心贡献者', '2026.09 - 2026.11'],
+    ['DesignOfExpert', '项目开发者', '2025.12 - 2026.05'],
+  ] as const) {
     const project = paper.locator('.resume-entry').filter({ has: page.getByRole('heading', { name, exact: true }) })
-    await expect(project.locator('.resume-entry-role')).toHaveText('核心贡献者')
+    await expect(project.locator('.resume-entry-role')).toHaveText(role)
+    await expect(project.locator('.resume-entry-period')).toHaveText(period)
   }
   await expect(paper).toContainText('负责实验报告生成')
   await expect(paper).toContainText('调用 LLM 服务')
@@ -267,6 +272,7 @@ test('简历字号和行高对齐参考站，手机与打印不再缩小', async
         ['.resume-entry-heading h3', '14.8px', '20.72px'],
         ['.resume-entry-description', '14.8px', '20.72px'],
         ['.resume-entry-role', '14.8px', '20.72px'],
+        ['.resume-entry-period', '14.8px', '20.72px'],
         ['.resume-points li', '14.8px', '20.72px'],
         ['.resume-info li', '14.8px', '22.2px'],
         ['.resume-techs', '14px', '20px'],

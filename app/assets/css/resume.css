@@ -55,7 +55,8 @@ html.resume-mode { color-scheme: light dark; background: #f7faff; color: #202124
 .resume-entry-heading { display: flex; align-items: baseline; gap: 5px 10px; flex-wrap: wrap; background: var(--resume-bar); border-radius: 5px; margin: 0 -8px 5px; padding: 2px 8px; line-height: 1.4; break-after: avoid; }
 .resume-entry-heading h3 { font-family: inherit; font-size: 1em; font-weight: 700; line-height: 1.4; }
 .resume-entry-description { color: var(--resume-muted); font-size: 1em; }
-.resume-entry-role { margin-left: auto; font-size: 1em; }
+.resume-entry-role { margin-left: auto; font-size: 1em; white-space: nowrap; }
+.resume-entry-period { color: var(--resume-muted); font-size: 1em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .resume-techs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 14px; line-height: 20px; letter-spacing: 0; margin-bottom: 4px !important; }
 .resume-techs li { display: inline-flex; gap: 4px; align-items: center; }
 .resume-tech-icon { display: block; flex: 0 0 auto; width: 16px; height: 16px; object-fit: contain; }
@@ -70,6 +71,7 @@ html.resume-mode { color-scheme: light dark; background: #f7faff; color: #202124
   .resume-section { margin-top: 19px; }
   .resume-entry-heading { gap: 0 8px; }
   .resume-entry-description { flex-basis: 100%; order: 1; }
+  .resume-entry-period { flex-basis: 100%; order: 2; }
   .resume-techs { gap: 2px 10px; }
 }
 @media (prefers-color-scheme: dark) {
@@ -94,7 +96,7 @@ html.resume-mode { color-scheme: light dark; background: #f7faff; color: #202124
   .resume-section > h2 { margin-bottom: 6px; padding-bottom: 3px; }
   .resume-entry { margin-top: 14px; }
   .resume-entry-heading { flex-wrap: nowrap; }
-  .resume-entry-description { flex-basis: auto; order: initial; }
+  .resume-entry-description, .resume-entry-period { flex-basis: auto; order: initial; }
   .resume-points li { margin: 3px 0; orphans: 2; widows: 2; }
   .resume-tech-icon[data-monochrome] { filter: none; }
 }
