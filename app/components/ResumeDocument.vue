@@ -2,8 +2,6 @@
 import { resume } from '~/data/resume'
 import '~/assets/css/resume.css'
 
-const enteredThisVisit = useState('entered-reading-room', () => false)
-enteredThisVisit.value = true
 const { homeHref } = useSiteLinks()
 
 useSeoMeta({
@@ -23,7 +21,7 @@ function printResume() {
   <div class="resume-page">
     <nav class="resume-toolbar" aria-label="简历操作">
       <NuxtLink :to="homeHref" :external="homeHref !== '/'" class="resume-back">
-        <ResumeIcon name="arrow" />回到书架
+        <ChevronLeft />返回首页
       </NuxtLink>
       <ClientOnly>
         <button type="button" @click="printResume"><ResumeIcon name="print" />打印 / 保存 PDF</button>

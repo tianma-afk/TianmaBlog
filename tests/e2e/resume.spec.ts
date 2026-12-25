@@ -74,7 +74,7 @@ test('简历窄屏不溢出且所有操作可键盘访问', async ({ page }) => 
   await page.goto('/resume')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('link', { name: '回到书架' })).toBeFocused()
+  await expect(page.getByRole('link', { name: '返回首页' })).toBeFocused()
   await expect(page.getByRole('button', { name: '打印 / 保存 PDF' })).toBeVisible()
   await page.screenshot({ path: test.info().outputPath('resume-320.png'), fullPage: true })
 })
@@ -92,14 +92,14 @@ test('简历暗色模式与打印样式保留完整内容', async ({ page }) => 
   }
 })
 
-test('未开启 JavaScript 仍可读取简历并返回书架', async ({ browser, baseURL }) => {
+test('未开启 JavaScript 仍可读取简历并返回首页', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await context.newPage()
   await page.goto('/resume')
   await expect(page.getByRole('heading', { level: 1, name: resumeName })).toBeVisible()
   await expect(page.getByText('实验设计智能助手', { exact: true })).toBeVisible()
-  await page.getByRole('link', { name: '回到书架' }).click()
-  await expect(page.getByRole('heading', { name: '翻开一页，走进一个世界。' })).toBeVisible()
+  await page.getByRole('link', { name: '返回首页' }).click()
+  await expect(page.getByRole('navigation', { name: '主导航' })).toBeVisible()
   await context.close()
 })
 
@@ -109,11 +109,11 @@ test('cv 子域名根路径直接返回简历的 SSR HTML', async ({ request }) 
   const html = await response.text()
   expect(html).toContain('<title>**博 - 大模型应用开发工程师</title>')
   expect(html).toContain('实验设计智能助手')
-  expect(html).toContain('href="http://example.com/?from=cv"')
-  expect(html).not.toContain('class="reading-room"')
+  expect(html).toContain('href="http://example.com/"')
+  expect(html).not.toContain('class="masthead"')
 })
 
-test('主域名简历书本指向 cv 子域名，预览域名保留本地路由', async ({ request }) => {
+test('主域名简历链接指向 cv 子域名，预览域名保留本地路由', async ({ request }) => {
   const production = await request.get('/', { headers: { host: 'www.example.com' } })
   expect(await production.text()).toContain('href="http://cv.example.com/"')
   const preview = await request.get('/', { headers: { host: 'tianma-preview.vercel.app' } })
@@ -140,28 +140,26 @@ test('cv 本地主机名刷新与客户端 hydration 一致', async ({ page, bas
   await page.goto(url.href)
   await expect(page.getByRole('heading', { level: 1, name: resumeName })).toBeVisible()
   await expect(page.getByRole('button', { name: '打印 / 保存 PDF' })).toBeVisible()
-  await expect(page.getByRole('link', { name: '回到书架' })).toHaveAttribute('href', `http://localhost:${url.port}/?from=cv`)
+  await expect(page.getByRole('link', { name: '返回首页' })).toHaveAttribute('href', `http://localhost:${url.port}/`)
   await page.reload()
   await expect(page.getByRole('heading', { level: 1, name: resumeName })).toBeVisible()
-  await expect(page.locator('.theatre-curtain')).toHaveCount(0)
+  await expect(page.locator('.masthead')).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
-test('从 cv 跨域返回书架保持展开，但刷新仍恢复开场', async ({ page, baseURL }) => {
+test('从 cv 跨域返回首页和刷新均展示文章列表', async ({ page, baseURL }) => {
   const home = new URL(baseURL!)
   home.hostname = 'localhost'
   await page.goto(home.href)
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.theatre-curtain')).toHaveAttribute('data-phase', 'open')
   const cv = new URL(home)
   cv.hostname = 'cv.localhost'
   await page.goto(cv.href)
-  await page.getByRole('link', { name: '回到书架' }).click()
+  await page.getByRole('link', { name: '返回首页' }).click()
   await expect(page).toHaveURL(home.href)
-  await expect(page.locator('.theatre-curtain')).toHaveAttribute('data-phase', 'open')
+  await expect(page.getByRole('heading', { name: '最近更新' })).toBeVisible()
   await expect(page.locator('html')).not.toHaveClass(/resume-mode/)
   await page.reload()
-  await expect(page.locator('.theatre-curtain')).toHaveAttribute('data-phase', 'closed')
+  await expect(page.getByRole('heading', { name: '最近更新' })).toBeVisible()
 })
 
 

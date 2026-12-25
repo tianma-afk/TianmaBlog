@@ -14,8 +14,7 @@ export function useSiteLinks() {
     const homeUrl = config.siteUrl || `${requestUrl.protocol}//${parentHost}${port}`
     return {
       isCvHost,
-      // A one-time navigation hint, not persisted storage shared across subdomains.
-      homeHref: isCvHost ? `${homeUrl.replace(/\/$/, '')}/?from=cv` : '/',
+      homeHref: isCvHost ? `${homeUrl.replace(/\/$/, '')}/` : '/',
       resumeHref: config.cvUrl ? `${config.cvUrl.replace(/\/$/, '')}/` : isPreview ? '/resume' : `${requestUrl.protocol}//cv.${parentHost}${port}/`,
     }
   }).value
