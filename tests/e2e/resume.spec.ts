@@ -161,10 +161,10 @@ test('从 cv 跨域返回首页和刷新均展示文章列表', async ({ page, b
   await page.goto(cv.href)
   await page.getByRole('link', { name: '返回首页' }).click()
   await expect(page).toHaveURL(home.href)
-  await expect(page.getByRole('heading', { name: '最近更新' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '介绍' })).toBeVisible()
   await expect(page.locator('html')).not.toHaveClass(/resume-mode/)
   await page.reload()
-  await expect(page.getByRole('heading', { name: '最近更新' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '介绍' })).toBeVisible()
 })
 
 

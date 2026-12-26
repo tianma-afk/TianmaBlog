@@ -29,11 +29,11 @@ html.resume-mode { color-scheme: light dark; background: #f7faff; color: #202124
 .resume-page a { text-decoration: none; color: var(--resume-link); }
 .resume-page a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .resume-page a:focus-visible, .resume-page button:focus-visible { outline: 2px solid var(--resume-link); outline-offset: 4px; border-radius: 2px; }
-.resume-toolbar, .resume-paper, .resume-footer { width: 100%; max-width: calc(19cm + 2rem); margin-inline: auto; }
-.resume-toolbar { min-height: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; font-size: 12px; letter-spacing: 0; color: var(--resume-muted); }
-.resume-toolbar a, .resume-toolbar button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; color: inherit; }
-.resume-toolbar button { border: 0; background: transparent; cursor: pointer; font: inherit; }
-.resume-toolbar button:hover { color: var(--resume-link); }
+.resume-toolbar, .resume-paper { width: 100%; max-width: calc(19cm + 2rem); margin-inline: auto; }
+.resume-toolbar { min-height: 30px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; color: var(--resume-muted); }
+.resume-toolbar a, .resume-toolbar button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: transparent; font-size: 17px; line-height: 1; color: inherit; cursor: pointer; transition: color .15s, background-color .15s; }
+.resume-toolbar a:hover, .resume-toolbar button:hover { color: var(--resume-link); background: rgba(82, 106, 192, .08); text-decoration: none; }
+.resume-toolbar svg { display: block; vertical-align: middle; }
 .resume-icon { width: 1.2em; height: 1.2em; flex: 0 0 auto; vertical-align: -.2em; }
 .resume-paper { padding: 24px; border-radius: 12px; background: #fff; }
 .resume-header h1 { text-align: center; font-size: 2em; line-height: 1.4; font-weight: 700; letter-spacing: .12em; }
@@ -60,8 +60,6 @@ html.resume-mode { color-scheme: light dark; background: #f7faff; color: #202124
 .resume-techs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 14px; line-height: 20px; letter-spacing: 0; margin-bottom: 4px !important; }
 .resume-techs li { display: inline-flex; gap: 4px; align-items: center; }
 .resume-tech-icon { display: block; flex: 0 0 auto; width: 16px; height: 16px; object-fit: contain; }
-.resume-footer { padding-top: 12px; text-align: center; font-size: 11px; color: var(--resume-muted); letter-spacing: 0; }
-.resume-footer a { color: inherit; }
 @media (max-width: 600px) {
   .resume-page { padding: 10px 12px 16px; }
   .resume-paper { padding: 24px 20px; border-radius: 9px; }
@@ -85,7 +83,7 @@ html.resume-mode { color-scheme: light dark; background: #f7faff; color: #202124
 @media print {
   html.resume-mode, html.resume-mode body { background: #fff !important; color: #111 !important; }
   .resume-page { --resume-ink: #111; --resume-muted: #4d5663; --resume-link: #344f91; --resume-rule: #d9dde2; --resume-bar: #eef0f3; background: #fff; padding: 0; letter-spacing: .025em; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .resume-toolbar, .resume-footer { display: none !important; }
+  .resume-toolbar { display: none !important; }
   .resume-paper { max-width: none; padding: 0 2mm; border-radius: 0; background: #fff; }
   .resume-position { margin: 3px 0 12px !important; }
   .resume-info { grid-template-columns: 1fr 1fr; gap: 16px; }

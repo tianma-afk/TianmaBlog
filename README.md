@@ -1,6 +1,6 @@
 # 天马的书房
 
-用 Nuxt 搭建的个人博客，收录技术笔记、小说、日志和简历。
+用 Nuxt 搭建的个人主页与博客，界面布局与视觉风格参考 [L33Z22L11/homepage-v5](https://github.com/L33Z22L11/homepage-v5)，简历排版参考 [L33Z22L11/zhilu-cv](https://github.com/L33Z22L11/zhilu-cv)，收录个人简介、技术笔记、项目实践、时间线足迹与简历。
 
 ## 本地启动
 
@@ -23,21 +23,24 @@ npx --yes --package=node@24.15.0 -- node node_modules/nuxt/bin/nuxt.mjs dev
 
 ## 当前功能
 
-- 首页按月份展示最近更新，支持搜索文章标题、栏目、摘要和正文。
-- 博客、小说、日志共用栏目页，每篇文章都有独立链接。禁用 JavaScript 时仍能浏览和阅读。
-- 简历排版参考 zhilu-cv，支持手机、暗色模式、A4 打印 / 保存 PDF 与 cv 子域名根路径。
+- **主页（`/`）**：参考 `homepage-v5` 的左侧固定侧边栏 + 顶部毛玻璃栏 + `ZField` 分栏排版，展示个人简介、快捷入口、近期活动与关于主页，并内置浅色 / 跟随系统 / 深色三档主题切换与移动端抽屉菜单。
+- **文章（`/article` 及 `/posts/[slug]`）**：采用 `homepage-v5` 的极简文章卡片网格与正文页，禁用 JavaScript 时仍能浏览和阅读。
+- **项目（`/project`）**：采用 `homepage-v5` 风格的 GitHub 开源项目卡片，展示 `OpenMHS`、`touchDB`、`EchoCampus`、`TianmaBlog`、`SCUTWiki`、`bigbro-design-skill` 及仓库动态数据。
+- **日志（`/log`）**：采用 `homepage-v5` 垂直时间线记录关键里程碑节点。
+- **简历（`/resume` 及 `cv.*` 子域名）**：独立保持 `zhilu-cv` 排版、暗色模式、A4 打印 / 本地私密 PDF 导出与隐私脱敏策略。
 
 ## 修改入口
 
 | 需要修改 | 文件 |
 | --- | --- |
-| 栏目与文章（按时间倒序添加，slug 唯一） | `app/data/library.ts` |
-| 首页介绍与插画 | `app/components/ReadingRoom.vue`、`app/components/Bookshelf.vue` |
-| 导航与文章列表 | `app/components/BlogShell.vue`、`app/components/PostList.vue` |
-| 栏目与正文 | `app/pages/[section].vue`、`app/pages/posts/[slug].vue` |
+| 站点信息、开源项目与日志时间线 | `app/data/site.ts` |
+| 文章列表（按时间倒序添加，slug 唯一） | `app/data/library.ts` |
+| 侧边栏、顶栏与公共外壳 | `app/components/SiteShell.vue`、`app/components/ZSidebar.vue`、`app/components/ZHeader.vue` |
+| 首页与基础 UI 组件 | `app/components/HomePage.vue`、`app/components/partial/*` |
+| 文章、项目、日志与正文页 | `app/pages/article.vue`、`app/pages/project.vue`、`app/pages/log.vue`、`app/pages/posts/[slug].vue` |
 | cv 子域名与首页分流 | `app/pages/index.vue`、`app/composables/useSiteLinks.ts` |
 | 简历内容与排版 | `app/data/resume.ts`、`app/assets/css/resume.css` |
-| 全局配色、字体、手机适配 | `app/assets/css/main.css` |
+| 主题色与全局样式 | `app/assets/css/color.css`、`app/assets/css/main.css`、`app/composables/useThemeMode.ts` |
 | 站点标题、描述与 Nuxt 配置 | `nuxt.config.ts` |
 
 ## 验证
@@ -47,11 +50,12 @@ npm run typecheck
 npm run build
 npx playwright install chromium
 npm run test:e2e
+npm run test:resume-export
 ```
 
-浏览器测试会自动在独立的 4173 端口启动构建后的 Node 服务（不复用已有进程），覆盖桌面/手机、文章搜索与阅读、栏目导航、简历打印、跨域返回、窄屏、404 以及无 JavaScript 访问。截图与失败追踪位于被 Git 忽略的 `test-results/`。
+浏览器测试会自动在独立的 4173 端口启动构建后的 Node 服务（不复用已有进程），覆盖桌面/手机、侧边栏抽屉、主题切换、文章搜索与阅读、栏目导航、项目与时间线页、简历打印、跨域返回、窄屏、404 以及无 JavaScript 访问。截图与失败追踪位于被 Git 忽略的 `test-results/`。
 
-如果 Chromium 下载受限，而电脑已安装 Chrome，可以用本机浏览器验证（本次使用此方式）：
+如果 Chromium 下载受限，而电脑已安装 Chrome，可以用本机浏览器验证：
 
 ```bash
 # Git Bash / macOS / Linux
@@ -76,9 +80,11 @@ Vercel 会根据平台环境选择 Nitro 部署目标，本地默认仍是 Node 
 
 参考：[Nuxt 部署平台](https://nuxt.com/deploy) · [Vercel Nuxt 文档](https://vercel.com/docs/frameworks/full-stack/nuxt)
 
-设计假设与当前阶段范围见 [实现说明](docs/implementation-notes.md)。
-
-
 简历页面、修改入口及 cv 子域名配置详见 [简历说明](docs/resume.md)。
 
 公开简历姓名为「**博」（仅露出名字末字）、电话脱敏、邮箱完整公开；完整投递版仅在本机生成：`npm run resume:pdf`。完整信息与 PDF 均位于 Git 忽略的 `.private/resume/`，不要放入 `public/` 或上传部署。配置与安全边界见简历说明。
+
+## 致谢与许可
+
+- 主页设计与布局参考 [L33Z22L11/homepage-v5](https://github.com/L33Z22L11/homepage-v5)（MIT，见 `docs/licenses/homepage-v5-MIT.txt`）
+- 简历排版参考 [L33Z22L11/zhilu-cv](https://github.com/L33Z22L11/zhilu-cv)（MIT，见 `docs/licenses/zhilu-cv-MIT.txt`）

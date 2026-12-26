@@ -20,11 +20,25 @@ function printResume() {
 <template>
   <div class="resume-page">
     <nav class="resume-toolbar" aria-label="简历操作">
-      <NuxtLink :to="homeHref" :external="homeHref !== '/'" class="resume-back">
-        <ChevronLeft />返回首页
+      <NuxtLink
+        :to="homeHref"
+        :external="homeHref !== '/'"
+        class="resume-back"
+        aria-label="返回首页"
+        title="返回首页"
+      >
+        <ChevronLeft />
       </NuxtLink>
       <ClientOnly>
-        <button type="button" @click="printResume"><ResumeIcon name="print" />打印 / 保存 PDF</button>
+        <button
+          type="button"
+          class="resume-print"
+          aria-label="打印 / 保存 PDF"
+          title="打印 / 保存 PDF"
+          @click="printResume"
+        >
+          <ResumeIcon name="print" />
+        </button>
       </ClientOnly>
     </nav>
 
@@ -64,7 +78,5 @@ function printResume() {
         <ul class="resume-points"><li v-for="certificate in resume.certificates" :key="certificate">{{ certificate }}</li></ul>
       </ResumeSection>
     </main>
-
-    <footer class="resume-footer">排版参考 <a href="https://github.com/L33Z22L11/zhilu-cv" target="_blank" rel="noopener noreferrer">zhilu-cv</a><span aria-hidden="true"> · </span>Built with Nuxt</footer>
   </div>
 </template>

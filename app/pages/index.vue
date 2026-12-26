@@ -4,5 +4,5 @@ const { isCvHost } = useSiteLinks()
 
 <template>
   <ResumeDocument v-if="isCvHost" />
-  <ReadingRoom v-else />
+  <HomePage v-else />
 </template>
